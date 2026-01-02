@@ -8,11 +8,9 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { View } from "react-native";
-import "react-native-reanimated";
 import "../global.css";
 import { VisionAidProvider } from "@/context/VisionAidContext";
 
-// Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
 const VisionAidTheme = {

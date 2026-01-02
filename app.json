@@ -1,21 +1,35 @@
 {
   "expo": {
-    "name": "test-tempo",
-    "slug": "test-tempo",
+    "name": "VisionAid",
+    "slug": "visionaid",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "myapp",
-    "userInterfaceStyle": "automatic",
+    "scheme": "visionaid",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.visionaid.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "VisionAid needs camera access to scan text and describe scenes for visually impaired users.",
+        "NSMicrophoneUsageDescription": "VisionAid needs microphone access for voice commands.",
+        "NSPhotoLibraryUsageDescription": "VisionAid needs photo library access to analyze images from your gallery.",
+        "NSSpeechRecognitionUsageDescription": "VisionAid uses speech recognition for voice commands."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      }
+        "backgroundColor": "#0A1628"
+      },
+      "package": "com.visionaid.app",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -30,14 +44,39 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#0A1628"
         }
       ],
       "expo-font",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "VisionAid needs camera access to scan text and describe scenes.",
+          "microphonePermission": "VisionAid needs microphone access for voice commands.",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "VisionAid needs microphone access for voice commands."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "VisionAid needs access to your photos to analyze images."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "your-project-id"
+      }
     }
   }
 }
